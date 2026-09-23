@@ -1,9 +1,15 @@
+// This is "Coach PC" — the live AI helper a supervisor sees while auditing a
+// lifeguard. Called once per criterion. It looks up that guard's recent fail
+// history, feeds it plus the current criterion to Claude, and streams the
+// short tip back to the browser as it's generated (rather than waiting for
+// the full answer, which would feel slow on a pool deck).
 import Anthropic from '@anthropic-ai/sdk'
 import { NextRequest } from 'next/server'
 import { z } from 'zod'
 import { createClient, createServiceClient } from '@/lib/supabase/server'
 import { checkLimit, coachRatelimit } from '@/lib/rate-limit'
 
+// Only accept the exact shape we expect from the client — anything else is rejected.
 const coachSchema = z.object({
   criterion: z.object({
     label: z.string().max(300),
@@ -32,6 +38,9 @@ export async function POST(req: NextRequest) {
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) return new Response('Unauthorized', { status: 401 })
 
+  // Cap how many coach requests one person can make in a time window — this
+  // calls Claude, which costs money and can be spammed. If Redis itself is
+  // down, checkLimit fails open rather than breaking the audit flow.
   const { success } = await checkLimit(coachRatelimit, user.id)
   if (!success) return new Response('Too Many Requests', { status: 429 })
 
@@ -98,6 +107,8 @@ ${weaknessContext}
 
 Give one sharp observation (max 2 sentences, 35 words). What should the supervisor look for RIGHT NOW, specific to this guard and this zone?`
 
+  // stream: true means Claude sends its reply back piece by piece instead of
+  // all at once — we forward each piece straight to the browser below.
   const stream = await anthropic.messages.create({
     model: 'claude-sonnet-4-6',
     max_tokens: 100,
@@ -106,6 +117,9 @@ Give one sharp observation (max 2 sentences, 35 words). What should the supervis
     stream: true,
   })
 
+  // Turn Claude's stream of events into a plain text stream the browser can
+  // read chunk-by-chunk with a normal fetch() reader (see fetchCoachGuidance
+  // in new-audit-client.tsx, which is what's on the other end of this).
   const encoder = new TextEncoder()
   const readableStream = new ReadableStream({
     async start(controller) {

@@ -1,3 +1,4 @@
+// Generic shadcn UI primitive — the standard clickable button used everywhere. Not custom app logic — safe to skip when reading through app features.
 import { Button as ButtonPrimitive } from "@base-ui/react/button"
 import { cva, type VariantProps } from "class-variance-authority"
 

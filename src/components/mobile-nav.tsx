@@ -1,5 +1,6 @@
 'use client'
 
+// The hamburger menu for the marketing landing page on small screens.
 import { useState } from 'react'
 
 interface MobileNavProps {

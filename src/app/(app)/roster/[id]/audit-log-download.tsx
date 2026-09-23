@@ -1,5 +1,7 @@
 'use client'
 
+// The button that exports a staff member's full audit history as a
+// downloadable file (a plain-record backup of their liability report data).
 import { Download } from 'lucide-react'
 import type { Audit } from '@/types'
 

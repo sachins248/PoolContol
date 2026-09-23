@@ -1,5 +1,7 @@
 'use client'
 
+// Renders the list of training sessions and the "Generate with AI" flow: hit
+// the training-generate endpoint, preview the returned lesson plan, then save it.
 import { useState } from 'react'
 import { Sparkles, BookOpen, Clock, Trash2, ChevronDown, ChevronUp, Flame, Minus, TrendingUp, X, CalendarDays, Loader2 } from 'lucide-react'
 import { saveTrainingSession, deleteTrainingSession } from './actions'

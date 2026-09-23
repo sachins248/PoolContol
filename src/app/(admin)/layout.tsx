@@ -1,3 +1,5 @@
+// Wraps every page under /admin: this is PoolControl's own internal panel
+// (for the company's team, not a facility's staff), gated to super_admin only.
 import { requireUser, isSuperAdmin } from '@/lib/auth'
 import { redirect } from 'next/navigation'
 import AdminSignOut from './admin-sign-out'

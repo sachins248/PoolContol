@@ -1,5 +1,8 @@
 'use client'
 
+// The 6-digit code entry screen for OTP login — this is the passwordless
+// sign-in path used for new-user onboarding (see the a38045f commit history:
+// OTP replaced email-link invites for new accounts).
 import '../auth.css'
 import { Suspense } from 'react'
 import { useState, useRef, useEffect } from 'react'

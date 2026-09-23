@@ -1,3 +1,8 @@
+// Server-side data crunching for the Analytics page. Pulls raw audit/incident
+// rows for the facility and turns them into the chart-ready shapes
+// (weekly trend buckets, per-guard trajectories, recovery arcs, pass rates)
+// that analytics-client.tsx renders. No liability dollar math happens here —
+// that only ever multiplies real numbers by figures the facility entered.
 import { requireUser, isManager } from '@/lib/auth'
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'

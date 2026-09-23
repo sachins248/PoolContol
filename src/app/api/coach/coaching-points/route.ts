@@ -1,3 +1,7 @@
+// Runs once, after an audit is finished (not live like /api/coach). Takes the
+// criteria the guard failed/needs attention on and asks Claude for specific,
+// actionable coaching points the supervisor can go discuss with them — then
+// returns them as a normal JSON response (no streaming needed here).
 import Anthropic from '@anthropic-ai/sdk'
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
@@ -86,6 +90,9 @@ Respond ONLY with a valid JSON array, no markdown, no preamble:
     messages: [{ role: 'user', content: prompt }],
   })
 
+  // Claude was asked to reply with raw JSON — parse it, and if it ever replies
+  // with something unparseable, fail quietly with an empty list rather than
+  // crashing the audit-result page.
   try {
     const content = message.content[0]
     if (content.type !== 'text') return NextResponse.json([])

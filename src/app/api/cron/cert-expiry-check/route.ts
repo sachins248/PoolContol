@@ -1,3 +1,6 @@
+// Scheduled job (Vercel Cron calls this once a day) that emails managers when
+// a lifeguard's certification is about to expire, at 30/14/7/1 days out.
+// Not something a user triggers — see vercel.json for the schedule.
 import { NextRequest, NextResponse } from 'next/server'
 import { createServiceClient } from '@/lib/supabase/server'
 import { Resend } from 'resend'
@@ -5,6 +8,8 @@ import { Resend } from 'resend'
 const ALERT_DAYS = [30, 14, 7, 1]
 
 export async function GET(req: NextRequest) {
+  // Only Vercel's cron system (which knows this secret) is allowed to trigger this —
+  // otherwise anyone could hit this URL and spam every manager with emails.
   const authHeader = req.headers.get('authorization')
   if (authHeader !== `Bearer ${process.env.CRON_SECRET}`) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })

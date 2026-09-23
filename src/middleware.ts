@@ -1,3 +1,7 @@
+// Runs before almost every page request (see the matcher at the bottom).
+// Two jobs: (1) bounce anyone without a valid session to the login page, and
+// (2) redirect a facility whose free trial has expired to /billing before
+// they can reach the rest of the app.
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 

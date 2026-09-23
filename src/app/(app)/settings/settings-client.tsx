@@ -1,5 +1,7 @@
 'use client'
 
+// The Settings page UI: staff list + add/remove/bulk-import, join code
+// display/regenerate, webhook config, and shift type editor — all in tabs/sections here.
 import { useState, useTransition, useRef } from 'react'
 import { Users, Upload, UserPlus, Trash2, CheckCircle, AlertCircle, X, Loader2, Bell, Copy, RefreshCw, CalendarRange, Plus } from 'lucide-react'
 import { addStaffMember, removeStaffMember, saveWebhookSettings, regenerateJoinCode, saveShiftTypes } from './actions'

@@ -1,3 +1,5 @@
+// The billing/plan page: shows trial countdown and plan status. There's no
+// real payment processor wired up here yet — it's tracking dates, not charging cards.
 import { requireUser } from '@/lib/auth'
 import { createClient } from '@/lib/supabase/server'
 import { CheckCircle2, Clock, Mail, ShieldCheck, BarChart3, Users, Brain } from 'lucide-react'

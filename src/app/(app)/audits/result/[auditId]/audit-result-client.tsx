@@ -1,5 +1,7 @@
 'use client'
 
+// Renders the audit result: score breakdown, per-criterion pass/fail, and —
+// if it failed — the form for assigning a remediation deadline with a live countdown.
 import '../../new/audit.css'
 import { useState, useEffect } from 'react'
 import Link from 'next/link'

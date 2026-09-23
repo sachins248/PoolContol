@@ -1,5 +1,8 @@
 'use server'
 
+// Assigns a remediation task (a deadline + coaching notes) to a lifeguard
+// after a failed audit — this is what turns a bad score into a tracked
+// follow-up instead of just sitting in the record.
 import { createServiceClient } from '@/lib/supabase/server'
 import { requireUser } from '@/lib/auth'
 

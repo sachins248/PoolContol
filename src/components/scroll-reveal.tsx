@@ -1,5 +1,7 @@
 'use client'
 
+// Makes elements with a "reveal" class fade/slide into view the moment they
+// scroll into the viewport, instead of all being visible immediately.
 import { useEffect } from 'react'
 
 export default function ScrollReveal() {

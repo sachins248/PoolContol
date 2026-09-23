@@ -1,5 +1,6 @@
 "use client"
 
+// Generic shadcn UI primitive — wrapper around the toast/notification popup library. Not custom app logic — safe to skip when reading through app features.
 import { useTheme } from "next-themes"
 import { Toaster as Sonner, type ToasterProps } from "sonner"
 import { CircleCheckIcon, InfoIcon, TriangleAlertIcon, OctagonXIcon, Loader2Icon } from "lucide-react"

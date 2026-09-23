@@ -1,5 +1,7 @@
 'use client'
 
+// The form for a manager to set (or clear) a custom audit interval for one
+// lifeguard, per audit type — the override half of the adaptive cadence system.
 import { useState, useTransition } from 'react'
 import { toast } from 'sonner'
 import { SlidersHorizontal, RotateCcw } from 'lucide-react'

@@ -1,3 +1,5 @@
+// The "file a new incident" form — loads the facility's water bodies and
+// staff list so they can be picked from dropdowns rather than typed.
 import { requireUser, isManager } from '@/lib/auth'
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'

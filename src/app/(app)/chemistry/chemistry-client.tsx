@@ -1,5 +1,7 @@
 'use client'
 
+// The chemistry logging page: one card per water body showing when it's next
+// due, a form to log a new reading, and flags for out-of-range or must-close results.
 import { useState, useTransition } from 'react'
 import { useRouter } from 'next/navigation'
 import { toast } from 'sonner'

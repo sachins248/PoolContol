@@ -1,5 +1,7 @@
 'use server'
 
+// Lets a manager set a custom audit interval for one lifeguard/type (the
+// "override" half of getEffectiveCadence in lib/schedule.ts).
 import { revalidatePath } from 'next/cache'
 import { createServiceClient } from '@/lib/supabase/server'
 import { requireUser, isManager } from '@/lib/auth'

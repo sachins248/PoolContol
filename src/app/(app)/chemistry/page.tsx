@@ -1,3 +1,5 @@
+// Loads every water body (pool, spa, kiddie pool, etc.) for this facility and
+// figures out when each one is next due for a chemistry test.
 import { requireUser, isManager } from '@/lib/auth'
 import { createClient } from '@/lib/supabase/server'
 import { ChemistryClient } from './chemistry-client'

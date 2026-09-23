@@ -1,3 +1,7 @@
+// Loads everything the audit-taking screen needs before it renders: which
+// audit types this facility uses, its active lifeguards, and — per audit
+// type — which lifeguards are currently "due" based on their last audit date
+// and the facility's cadence (dueLookup below).
 import { requireUser } from '@/lib/auth'
 import { createClient } from '@/lib/supabase/server'
 import { NewAuditClient } from './new-audit-client'

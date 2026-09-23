@@ -1,5 +1,7 @@
 'use client'
 
+// The "Medical Restrictions & Official Advisements" section on a staff
+// member's page — add or remove duty restrictions/advisements, manager-only.
 import { useState, useTransition } from 'react'
 import { useRouter } from 'next/navigation'
 import { toast } from 'sonner'

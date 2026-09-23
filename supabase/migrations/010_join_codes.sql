@@ -1,6 +1,8 @@
 -- Latent bug fix: addStaffMember + the super-admin UI have supported role
 -- 'manager' since early on, but no migration ever added it to the enum
 -- (only 007 added 'super_admin'). Adding a manager today would fail at insert.
+-- Plain language: generates the short codes staff type in to join a facility
+-- themselves, instead of a manager creating every account by hand.
 alter type user_role add value if not exists 'manager';
 
 alter table facilities

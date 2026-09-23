@@ -1,5 +1,8 @@
 'use server'
 
+// Bulk staff import: parse a CSV/spreadsheet of new hires into a previewable
+// list of rows (with validation errors surfaced), then actually create their
+// accounts in one batch once a manager confirms.
 import { requireUserForAction, isManager } from '@/lib/auth'
 import { createServiceClient } from '@/lib/supabase/server'
 import { revalidatePath } from 'next/cache'

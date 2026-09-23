@@ -1,5 +1,10 @@
 'use server'
 
+// Filing and managing incidents. Unlike audits (which lock completely once
+// submitted — see migration 001), a submitted incident can still get
+// amendments added, but never silently edited: corrections are appended as
+// new dated amendment records, so the original account always stays intact
+// and visible. A draft can still be freely edited before it's submitted.
 import { revalidatePath } from 'next/cache'
 import { requireUserForAction, isManager } from '@/lib/auth'
 import { createServiceClient } from '@/lib/supabase/server'
@@ -36,6 +41,9 @@ export interface IncidentInput {
   asDraft: boolean
 }
 
+// Saves a new incident either as a draft (still editable) or filed
+// immediately. If saving the list of responders fails, the whole incident is
+// rolled back rather than left half-saved with no one attached to it.
 export async function createIncident(input: IncidentInput): Promise<{ id?: string; error?: string }> {
   const { profile } = await requireUserForAction()
   if (!canFile(profile.role) || !profile.facility_id) {

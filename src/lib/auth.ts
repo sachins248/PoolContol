@@ -1,3 +1,7 @@
+// Shared "who is logged in, and what role are they?" helpers used across
+// nearly every page and server action. Three flavors of the same lookup exist
+// because pages, server actions, and API routes each need to fail differently
+// (redirect vs. throw) when there's no valid session.
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
 import type { UserProfile } from '@/types'

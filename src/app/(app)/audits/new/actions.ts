@@ -1,5 +1,9 @@
 'use server'
 
+// Server-side logic for finishing an audit: saves each criterion's result,
+// marks the audit completed with its score, logs the action, and — if the
+// audit failed — pings Slack/Teams. This runs on the server so a client can
+// never fake which facility an audit belongs to or forge its own score.
 import { createServiceClient } from '@/lib/supabase/server'
 import { requireUser } from '@/lib/auth'
 import { sendAuditFailureWebhooks } from '@/lib/webhooks'

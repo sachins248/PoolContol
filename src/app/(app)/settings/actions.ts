@@ -1,5 +1,7 @@
 'use server'
 
+// Manager-only settings actions: add/remove one staff member at a time,
+// regenerate join codes, save Slack/Teams webhook URLs, and configure shift types.
 import { revalidatePath } from 'next/cache'
 import { requireUserForAction, isManager } from '@/lib/auth'
 import { createServiceClient } from '@/lib/supabase/server'

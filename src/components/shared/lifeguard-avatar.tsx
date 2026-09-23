@@ -1,3 +1,5 @@
+// The round colored-circle-with-initials avatar shown next to a person's name
+// everywhere in the app (roster, schedule, audits, etc.).
 import { getInitials, getAvatarColor } from '@/lib/utils/avatar'
 import { cn } from '@/lib/utils'
 

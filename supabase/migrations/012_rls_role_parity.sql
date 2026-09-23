@@ -18,6 +18,13 @@
 --
 -- Idempotent: safe to re-run.
 -- ─────────────────────────────────────────────────────────────────────────────
+--
+-- In plain terms: before this migration, "can this person see this row?" was
+-- copy-pasted into ~15 different policies as `get_my_role() in (...)`. Adding a
+-- new role meant remembering to update every single one of those 15 spots — and
+-- twice, nobody did. Now each policy calls one of three shared yes/no functions
+-- (is_facility_staff / is_facility_admin / is_platform_reader) instead, so a
+-- future role only needs one edit, in one place, to apply everywhere.
 
 -- ─── Role helpers ────────────────────────────────────────────────────────────
 
@@ -175,6 +182,9 @@ create policy "audit_log_select" on audit_log for select
   );
 
 -- ─── Verification ────────────────────────────────────────────────────────────
+-- Sanity-check query (not app logic) — after running this migration, it should
+-- report: certifications_policies = 1, role_helpers = 3, and
+-- policies_still_inlining_roles = 0 (meaning nothing was missed).
 
 select
   (select count(*) from pg_policies

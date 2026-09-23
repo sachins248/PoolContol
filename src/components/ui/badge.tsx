@@ -1,3 +1,4 @@
+// Generic shadcn UI primitive — small colored pill label (e.g. status tags). Not custom app logic — safe to skip when reading through app features.
 import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
 import { cva, type VariantProps } from "class-variance-authority"

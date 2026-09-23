@@ -1,5 +1,10 @@
 'use server'
 
+// Lets a manager upload a spreadsheet (their existing schedule, in whatever
+// format they already use) and turns it into real shift_assignments rows.
+// Two-step flow: parseSchedulePreview reads the file and guesses what every
+// cell means WITHOUT saving anything, so the manager can review/fix mistakes
+// on screen; confirmScheduleImport then actually writes the reviewed rows.
 import { requireUserForAction, isManager } from '@/lib/auth'
 import { createServiceClient } from '@/lib/supabase/server'
 import { revalidatePath } from 'next/cache'
@@ -26,8 +31,12 @@ export interface ImportPreviewResult {
   warnings: string[]
 }
 
+// Cell values that mean "not working" rather than a real shift.
 const OFF_TOKENS = new Set(['', 'OFF', 'X', '-', '—', 'N/A'])
 
+// Tries a few common ways a spreadsheet header might spell a date
+// ("8/25", "8/25/2026", "Mon 8/25", a real Excel date object) and turns
+// whichever one it finds into a plain YYYY-MM-DD string.
 function parseDateCell(cell: unknown): string | null {
   if (cell instanceof Date && !isNaN(cell.getTime())) {
     return cell.toISOString().slice(0, 10)
@@ -52,6 +61,9 @@ function parseDateCell(cell: unknown): string | null {
   return null
 }
 
+// Converts a 12-hour time like "9" or "5:30 PM" into 24-hour "HH:MM". If the
+// spreadsheet didn't say AM/PM (e.g. just "9-5"), assumePM lets us guess PM
+// for the end of a range — a plain "9-5" almost always means 9am-5pm, not 9am-5am.
 function to24h(hour: number, minute: number, meridiem: string | undefined, assumePM: boolean): string {
   let h = hour % 12
   if (meridiem?.toUpperCase() === 'PM') h += 12
@@ -59,6 +71,10 @@ function to24h(hour: number, minute: number, meridiem: string | undefined, assum
   return `${String(h).padStart(2, '0')}:${String(minute).padStart(2, '0')}`
 }
 
+// Figures out what one spreadsheet cell means: "off", a known shift code/label
+// (e.g. "Open", "Close" — configured per facility), a custom time range like
+// "9-5", or "unrecognized" if none of those match (shown to the manager as a
+// warning rather than silently guessed).
 function parseCell(raw: string, shiftTypes: ShiftType[]): ParsedCell {
   const trimmed = raw.trim()
   const upper = trimmed.toUpperCase()
@@ -81,10 +97,17 @@ function parseCell(raw: string, shiftTypes: ShiftType[]): ParsedCell {
   return { raw, kind: 'unrecognized' }
 }
 
+// Lowercases and collapses whitespace so "John  Smith" and "john smith" match
+// the same roster entry.
 function normalizeName(name: string): string {
   return name.toLowerCase().trim().replace(/\s+/g, ' ')
 }
 
+// Step 1 of the import: reads the uploaded file (Excel or CSV), figures out
+// which columns are dates and which rows are which staff member by matching
+// names against the active roster, and parses every cell — without writing
+// anything to the database yet. Unmatched names/cells become warnings the
+// manager sees and can fix on screen before confirming.
 export async function parseSchedulePreview(formData: FormData): Promise<ImportPreviewResult> {
   const { profile } = await requireUserForAction()
   if (!isManager(profile.role) || !profile.facility_id) throw new Error('Unauthorized')
@@ -161,6 +184,9 @@ export async function parseSchedulePreview(formData: FormData): Promise<ImportPr
   return { dates, rows, warnings }
 }
 
+// Step 2: the manager has reviewed the preview and fixed any mismatches on
+// screen, so now actually save the assignments. upsert means re-running an
+// import for the same person/date just overwrites the old value.
 export async function confirmScheduleImport(
   assignments: { lifeguardId: string; date: string; shiftCode: string | null; startTime?: string; endTime?: string }[],
 ): Promise<{ imported: number }> {

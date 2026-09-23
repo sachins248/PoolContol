@@ -1,5 +1,7 @@
 'use client'
 
+// Two-step self-serve signup: enter the facility's join code to look it up,
+// then fill in your name/email/password to actually create the account.
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { lookupJoinCode, registerViaJoinCode } from './actions'

@@ -1,5 +1,7 @@
 'use client'
 
+// Renders a lifeguard's profile: score badge, audit history, open
+// remediation tasks, and certification expiry dates.
 import { CheckCircle, XCircle, Clock, AlertTriangle, Award } from 'lucide-react'
 import type { UserProfile, Audit, RemediationTask, Certification } from '@/types'
 

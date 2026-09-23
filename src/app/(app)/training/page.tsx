@@ -1,3 +1,6 @@
+// The training page: past sessions plus the button to AI-generate a new
+// lesson plan targeted at the team's real weak spots (see
+// /api/training/generate/route.ts for the actual generation logic).
 import { requireUser } from '@/lib/auth'
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'

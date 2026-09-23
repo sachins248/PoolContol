@@ -1,3 +1,7 @@
+// Shared TypeScript types for the whole app — the shape of a user, an audit,
+// an incident, a chemistry reading, etc. These describe the data, mostly
+// mirroring the database tables in supabase/migrations/. Read this file when
+// you want to know what fields something has, without hunting through pages.
 export type UserRole = 'lifeguard' | 'supervisor' | 'manager' | 'director' | 'corporate' | 'super_admin'
 
 export type CertBody =

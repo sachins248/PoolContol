@@ -10,6 +10,9 @@
 --         All dates are NOW()-relative, same self-freshening style as 008.
 
 -- ── Part 1: per-lifeguard cadence override ──────────────────────────────────
+-- Plain language: lets a manager set a custom audit-frequency for one specific
+-- lifeguard (instead of only a facility-wide default), and backfills fake
+-- historical audits so charts have something to show in a fresh demo.
 alter table user_profiles
   add column if not exists audit_cadence_override jsonb;
 

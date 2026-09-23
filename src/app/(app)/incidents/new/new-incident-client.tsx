@@ -1,5 +1,7 @@
 'use client'
 
+// The incident-filing form itself: what happened, who was involved, and
+// whether to save as a draft or file it right away.
 import { useState, useTransition } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'

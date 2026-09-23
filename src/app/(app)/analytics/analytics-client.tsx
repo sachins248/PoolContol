@@ -1,5 +1,10 @@
 'use client'
 
+// The Analytics page: score trend charts, a per-lifeguard trajectory chart, a
+// "recovery" view (fail -> next pass), real incident counts, and the liability
+// $ projection. The projection only ever shows numbers a facility entered
+// itself — see the "EXPERIMENTAL: liability projection" section and
+// LiabilityModelConfig below for why there's no made-up default.
 import { useState, useTransition } from 'react'
 import { FlaskConical, TrendingUp, ShieldCheck, Loader2, Settings2 } from 'lucide-react'
 import { toast } from 'sonner'

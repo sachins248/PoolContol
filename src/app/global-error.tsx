@@ -1,5 +1,8 @@
 "use client";
 
+// The last-resort error screen Next.js renders when something crashes badly
+// enough that even a normal page-level error boundary can't catch it.
+// Reports the crash to Sentry before showing the generic error page.
 import * as Sentry from "@sentry/nextjs";
 import NextError from "next/error";
 import { useEffect } from "react";

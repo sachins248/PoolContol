@@ -1,3 +1,4 @@
+// Generic shadcn UI primitive — top/side navigation menu building blocks. Not custom app logic — safe to skip when reading through app features.
 import { NavigationMenu as NavigationMenuPrimitive } from "@base-ui/react/navigation-menu"
 import { cva } from "class-variance-authority"
 

@@ -1,3 +1,5 @@
+// Loads the data for the super-admin dashboard: every facility on the
+// platform, plus a staff count and "last active" date computed for each.
 import { requireUser, isSuperAdmin } from '@/lib/auth'
 import { redirect } from 'next/navigation'
 import { createServiceClient } from '@/lib/supabase/server'

@@ -1,3 +1,5 @@
+// Generates the short codes lifeguards/supervisors type in to join a facility
+// themselves, instead of a manager creating every account by hand.
 import { createServiceClient } from '@/lib/supabase/server'
 
 // 29 symbols, no 0/O, 1/I/L, or 2/Z — avoids glyphs that are easy to misread

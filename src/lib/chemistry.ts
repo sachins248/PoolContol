@@ -1,3 +1,6 @@
+// Water-chemistry rules: what's safe, what's just out of range, and what
+// legally requires closing the pool right now. Shared by the chemistry-log
+// page and the liability report so both grade a reading the same way.
 import type {
   ChemBound, ChemBreach, ChemDefaults, ChemParam, ChemReadingStatus,
   ChemThresholds, WaterBody, WaterBodyKind,

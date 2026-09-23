@@ -1,5 +1,8 @@
 'use client'
 
+// The welcome screen itself: a role-specific "here's what you can do"
+// walkthrough shown once, plus a prompt to set a real password if they
+// signed up via the OTP/join-code flow.
 import '../../auth/auth.css'
 import { useState, useTransition } from 'react'
 import { Loader2, CheckCircle, Eye, EyeOff, Lock } from 'lucide-react'

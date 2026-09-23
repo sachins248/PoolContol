@@ -1,5 +1,6 @@
 "use client"
 
+// Generic shadcn UI primitive — profile picture / initials circle used all over the app. Not custom app logic — safe to skip when reading through app features.
 import * as React from "react"
 import { Avatar as AvatarPrimitive } from "@base-ui/react/avatar"
 

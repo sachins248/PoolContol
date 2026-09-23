@@ -1,5 +1,7 @@
 'use client'
 
+// The "set a new password" page reached from a password-reset email link.
+// Checks the link hasn't expired before letting someone type a new password.
 import '../auth.css'
 import { Suspense } from 'react'
 import { useState, useEffect } from 'react'

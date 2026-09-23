@@ -1,5 +1,9 @@
 'use client'
 
+// The popup for uploading a schedule spreadsheet: pick a file, see the parsed
+// preview (with any unmatched names/cells flagged), fix mismatches manually,
+// then confirm to actually save it. Mirrors the two-step server flow in
+// import-actions.ts (parse first, write only on confirm).
 import { useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { X, Loader2, AlertTriangle, CheckCircle2 } from 'lucide-react'

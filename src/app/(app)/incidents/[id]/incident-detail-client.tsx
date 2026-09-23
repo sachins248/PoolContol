@@ -1,5 +1,8 @@
 'use client'
 
+// One incident's detail view: the original account (locked once filed),
+// every amendment added afterward, and — for managers — the option to mark
+// it reviewed. Submitting a draft or adding an amendment go through here.
 import { useState, useTransition } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'

@@ -1,3 +1,5 @@
+// The staff roster list: every active lifeguard/supervisor at the facility
+// with their score badge, linking through to each person's full profile.
 import { requireUser } from '@/lib/auth'
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'

@@ -1,5 +1,8 @@
 'use client'
 
+// One colored cell in the dashboard's audit-due grid (per lifeguard x audit
+// type). Clicking an overdue/due-today cell jumps straight into starting that
+// audit; clicking a completed one opens its result.
 import { cn } from '@/lib/utils'
 import type { ScheduleCell, AuditTypeName } from '@/types'
 import { useRouter } from 'next/navigation'

@@ -1,3 +1,6 @@
+// Wraps every logged-in page (dashboard, schedule, roster, etc.) with the
+// left sidebar and trial-status banner. Requires a logged-in user — anyone
+// not signed in gets bounced to login before this even runs (see requireUser).
 import { requireUser } from '@/lib/auth'
 import { createClient } from '@/lib/supabase/server'
 import { Sidebar } from '@/components/layout/sidebar'

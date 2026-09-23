@@ -1,5 +1,8 @@
 'use server'
 
+// Logging a chemistry reading: grades it against the body's thresholds (see
+// evaluateReading in lib/chemistry.ts), saves it, and pings Slack/Teams if it's
+// out of range or requires closing the pool.
 import { revalidatePath } from 'next/cache'
 import { requireUserForAction, isManager } from '@/lib/auth'
 import { createServiceClient } from '@/lib/supabase/server'

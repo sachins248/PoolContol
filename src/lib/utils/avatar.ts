@@ -1,3 +1,6 @@
+// Small formatting helpers for showing people: a consistent color per name
+// (same person always gets the same color, no lookup needed), initials for
+// when there's no photo, and human-friendly "2 days ago" / time strings.
 // Deterministic avatar color from name — matches mockup palette
 const AVATAR_COLORS = [
   '#3b82f6', // blue

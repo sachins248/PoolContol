@@ -1,3 +1,5 @@
+// The one-time onboarding screen a brand-new user sees on first login (see
+// the is_first_login flag from migration 004).
 import { requireUser } from '@/lib/auth'
 import { createClient } from '@/lib/supabase/server'
 import { WelcomeClient } from './welcome-client'

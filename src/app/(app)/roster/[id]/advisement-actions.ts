@@ -1,5 +1,8 @@
 'use server'
 
+// Records physician-issued duty restrictions and written advisements on a
+// staff member's file — see the docstring on addAdvisement for why this is
+// locked down more tightly than the rest of the app.
 import { revalidatePath } from 'next/cache'
 import { requireUserForAction, isManager } from '@/lib/auth'
 import { createServiceClient } from '@/lib/supabase/server'

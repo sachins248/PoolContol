@@ -1,3 +1,6 @@
+// The list of open remediation tasks (follow-ups assigned after a failed
+// audit) with their deadlines and status, so supervisors can track who still
+// needs to be re-coached and verified.
 import { requireUser } from '@/lib/auth'
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'

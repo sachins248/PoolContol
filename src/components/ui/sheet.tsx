@@ -1,5 +1,6 @@
 "use client"
 
+// Generic shadcn UI primitive — slide-in panel (like a modal that slides from an edge). Not custom app logic — safe to skip when reading through app features.
 import * as React from "react"
 import { Dialog as SheetPrimitive } from "@base-ui/react/dialog"
 

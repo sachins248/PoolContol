@@ -1,5 +1,7 @@
 'use server'
 
+// Flips is_first_login off once someone finishes (or skips) the welcome
+// screen, then sends them to their role's real home page.
 import { requireUserForAction } from '@/lib/auth'
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'

@@ -1,3 +1,8 @@
+// The team-wide performance overview: pass rates by audit type, compared
+// against network benchmarks. NOTE: NETWORK_BENCHMARKS below is placeholder
+// data (no real cross-facility pipeline exists yet) — it's explicitly
+// labeled illustrative in the UI, same spirit as the liability model in
+// analytics-client.tsx not inventing numbers it can't back up.
 import { requireUser } from '@/lib/auth'
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'

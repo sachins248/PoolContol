@@ -1,5 +1,6 @@
 'use client'
 
+// The "Sign out" button shown in the super-admin panel header.
 import { createClient } from '@/lib/supabase/client'
 import { useRouter } from 'next/navigation'
 

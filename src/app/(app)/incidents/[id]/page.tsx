@@ -1,3 +1,4 @@
+// Loads one incident plus its amendment history for the detail view.
 import { requireUser, isManager } from '@/lib/auth'
 import { createClient } from '@/lib/supabase/server'
 import { notFound } from 'next/navigation'

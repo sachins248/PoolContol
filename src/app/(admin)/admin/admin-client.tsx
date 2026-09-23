@@ -1,5 +1,8 @@
 'use client'
 
+// The super-admin dashboard: lists every facility on the platform (plan,
+// billing status, staff count, last activity) and has the form for onboarding
+// a brand-new facility.
 import { useState, useTransition, useMemo } from 'react'
 import Link from 'next/link'
 import { onboardFacility } from './actions'

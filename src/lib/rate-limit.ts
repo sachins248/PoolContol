@@ -1,3 +1,7 @@
+// This file limits how often people can hit our expensive/abusable endpoints
+// (mainly the AI coach and the public join-code lookup), using Upstash Redis
+// to count requests. If Redis itself is down, we deliberately let everyone
+// through rather than break the feature — see checkLimit() at the bottom.
 import { Ratelimit } from '@upstash/ratelimit'
 import { Redis } from '@upstash/redis'
 

@@ -1,5 +1,8 @@
 'use client'
 
+// The shift schedule grid itself: click a cell to assign/clear a shift, page
+// week-to-week, copy the previous 2 weeks forward, publish a range (notifies
+// Slack/Teams), and open the spreadsheet import modal.
 import { useEffect, useMemo, useRef, useState, useTransition } from 'react'
 import { useRouter } from 'next/navigation'
 import { toast } from 'sonner'

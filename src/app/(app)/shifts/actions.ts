@@ -1,5 +1,8 @@
 'use server'
 
+// Server actions behind the shift-schedule grid: click a cell to set/clear a
+// shift, publish a date range (which notifies Slack/Teams), and copy the
+// previous 2 weeks' schedule forward so managers aren't rebuilding it from scratch.
 import { revalidatePath } from 'next/cache'
 import { requireUserForAction, isManager } from '@/lib/auth'
 import { createServiceClient } from '@/lib/supabase/server'
@@ -9,6 +12,7 @@ function canManageSchedule(role: string) {
   return isManager(role) || role === 'supervisor'
 }
 
+// Setting shiftCode to null clears that cell instead of assigning a shift.
 export async function setShiftAssignment(
   lifeguardId: string,
   date: string,
@@ -48,6 +52,8 @@ export async function setShiftAssignment(
   revalidatePath('/shifts')
 }
 
+// Marks every shift in a date range as published (visible/final to staff) and
+// pings Slack/Teams if the facility has a webhook configured.
 export async function publishSchedule(startDate: string, endDate: string) {
   const { profile } = await requireUserForAction()
   if (!canManageSchedule(profile.role) || !profile.facility_id) throw new Error('Unauthorized')
@@ -80,6 +86,8 @@ export async function publishSchedule(startDate: string, endDate: string) {
   revalidatePath('/shifts')
 }
 
+// Grabs everyone's shifts from 2 weeks before startDate and re-creates them
+// 14 days later — a quick way to repeat a schedule that hasn't changed.
 export async function copyPreviousWeek(startDate: string) {
   const { profile } = await requireUserForAction()
   if (!canManageSchedule(profile.role) || !profile.facility_id) throw new Error('Unauthorized')

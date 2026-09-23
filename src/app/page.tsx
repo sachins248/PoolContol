@@ -1,3 +1,6 @@
+// The public marketing homepage ("Depth Protocol" design) — logged-out
+// visitors land here. If someone's already signed in, they get redirected
+// straight past this to their app home page.
 import './landing.css'
 import { getServerUser } from '@/lib/auth'
 import { redirect } from 'next/navigation'

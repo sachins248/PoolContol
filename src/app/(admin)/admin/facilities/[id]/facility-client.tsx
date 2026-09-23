@@ -1,5 +1,7 @@
 'use client'
 
+// One facility's admin detail screen: view/edit its billing plan, suspend it,
+// and see its staff roster and join codes.
 import { useState, useTransition } from 'react'
 import Link from 'next/link'
 import { updateFacilityBilling, suspendFacility } from '../../actions'

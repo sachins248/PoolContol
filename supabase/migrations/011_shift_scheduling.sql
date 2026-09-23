@@ -1,3 +1,5 @@
+-- Plain language: the actual database table behind the shift schedule grid —
+-- who is working which shift on which date.
 create table shift_assignments (
   id uuid primary key default uuid_generate_v4(),
   facility_id uuid not null references facilities(id) on delete cascade,

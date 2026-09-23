@@ -1,5 +1,6 @@
 "use client"
 
+// Generic shadcn UI primitive — popup/modal window. Not custom app logic — safe to skip when reading through app features.
 import * as React from "react"
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
 

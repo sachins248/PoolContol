@@ -1,5 +1,7 @@
 'use server'
 
+// Save/delete a training session — this is where an AI-generated lesson plan
+// actually gets committed to the schedule once someone approves it.
 import { createClient } from '@/lib/supabase/server'
 import { requireUserForAction } from '@/lib/auth'
 import { revalidatePath } from 'next/cache'

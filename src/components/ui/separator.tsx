@@ -1,5 +1,6 @@
 "use client"
 
+// Generic shadcn UI primitive — thin dividing line between sections. Not custom app logic — safe to skip when reading through app features.
 import { Separator as SeparatorPrimitive } from "@base-ui/react/separator"
 
 import { cn } from "@/lib/utils"

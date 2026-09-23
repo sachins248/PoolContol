@@ -1,3 +1,6 @@
+// A second, simpler post-login redirect route — used when a session already
+// exists (e.g. right after OTP verification) and we just need to route the
+// person to the right page, without exchanging a fresh auth code.
 import { createClient, createServiceClient } from '@/lib/supabase/server'
 import { roleHomePage } from '@/lib/auth'
 import { NextResponse } from 'next/server'

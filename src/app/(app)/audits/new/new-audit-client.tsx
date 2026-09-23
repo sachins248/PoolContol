@@ -1,5 +1,11 @@
 'use client'
 
+// This is the 3-step "take an audit" screen: pick an audit type, pick a
+// lifeguard + zone, then answer each criterion live with AI (Coach PC) help.
+// It's also the file with the offline-safety logic: as the supervisor answers,
+// progress is auto-saved to the browser's local storage (audit-draft-store.ts)
+// so a dropped wifi connection can't lose their work — look for the
+// "Auto-save draft" and "Auto-retry ... on reconnect" effects below.
 import './audit.css'
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react'
 import { useRouter } from 'next/navigation'
@@ -125,6 +131,10 @@ export function NewAuditClient({
     }
   }, [selectedType])
 
+  // Asks the AI ("Coach PC") for live guidance on one criterion, and streams the
+  // reply back word-by-word into coachText as it arrives (instead of waiting for
+  // the whole answer). Switching criteria cancels any guidance still streaming
+  // for the previous one, so answers don't get mixed together.
   const fetchCoachGuidance = useCallback(async (idx: number) => {
     if (!selectedType || !criteriaStates[idx]) return
     if (coachAbortRef.current) coachAbortRef.current.abort()
@@ -172,13 +182,20 @@ export function NewAuditClient({
     }
   }, [activeCriterionIdx, step])
 
+  // The moment the supervisor reaches step 3 (actually taking the audit), create
+  // the audit row in the database right away with status "in_progress" — this
+  // reserves an ID we can attach results to as they go, rather than waiting
+  // until the very end to create everything at once.
   useEffect(() => {
     if (step === 3 && !auditId && selectedType && selectedLifeguard) {
       createAuditRecord()
     }
   }, [step])
 
-  // Auto-save draft to IndexedDB (debounced 800ms)
+  // Every time an answer changes, wait 800ms of no further changes (so we're not
+  // saving on every keystroke) and then write the whole in-progress audit to the
+  // device's local storage. This is the actual "offline safety net" — it doesn't
+  // touch the network at all.
   useEffect(() => {
     if (step < 2 || !selectedType || !selectedLifeguard) return
     if (saveDebounceRef.current) clearTimeout(saveDebounceRef.current)
@@ -199,13 +216,16 @@ export function NewAuditClient({
     return () => { if (saveDebounceRef.current) clearTimeout(saveDebounceRef.current) }
   }, [step, selectedType, selectedLifeguard, selectedZone, criteriaStates, auditNotes, auditId])
 
-  // Load draft on mount (skip if user arrived via preselected params)
+  // When this screen first opens, check local storage for a draft this same
+  // supervisor left mid-audit at this facility, and offer to resume it.
   useEffect(() => {
     if (preselectedLifeguardId && preselectedAuditType) return
     loadDraft(supervisorId, facilityId).then((d) => { if (d) setDraftFound(d) })
   }, [])
 
-  // Clear draft if the saved entities no longer exist (lifeguard deactivated, type removed)
+  // A saved draft could reference a lifeguard or audit type that's since been
+  // removed (deactivated staff, deleted audit type) — if so, the draft is no
+  // longer resumable, so quietly drop it instead of offering a broken resume.
   useEffect(() => {
     if (!draftFound) return
     const typeOk = auditTypes.some((t) => t.id === draftFound.selectedTypeId)
@@ -213,7 +233,11 @@ export function NewAuditClient({
     if (!typeOk || !lgOk) { clearDraft(supervisorId, facilityId); setDraftFound(null) }
   }, [draftFound])
 
-  // Auto-retry createAuditRecord and notify on reconnect
+  // This is the "picks back up automatically" half of the offline story: the
+  // moment the connection comes back (isOnline flips false -> true), if we never
+  // managed to create the audit record on the server, try again automatically —
+  // the supervisor doesn't have to notice or do anything. If everything's already
+  // answered, just nudge them that they can submit now.
   useEffect(() => {
     const justReconnected = !prevIsOnlineRef.current && isOnline
     if (justReconnected) {
@@ -232,6 +256,9 @@ export function NewAuditClient({
     return { draft: draftFound, type, lifeguard }
   }, [draftFound, draftDismissed, auditTypes, lifeguards])
 
+  // Creates the actual "audits" row in Supabase. Called once when the live audit
+  // starts, and again automatically on reconnect if it failed the first time
+  // because the device was offline (see the reconnect effect above).
   async function createAuditRecord(): Promise<string | null> {
     try {
       const { data, error } = await supabase
@@ -260,6 +287,8 @@ export function NewAuditClient({
     }
   }
 
+  // Restores a resumed draft's saved answers back into the on-screen state, then
+  // jumps to whichever criterion was left unanswered.
   function applyDraft(draft: AuditDraft, type: AuditType, lifeguard: UserProfile) {
     isApplyingDraftRef.current = true
     setSelectedType(type)
@@ -300,6 +329,9 @@ export function NewAuditClient({
   const completedCount = criteriaStates.filter((c) => c.result !== null).length
   const allAnswered = completedCount === criteriaStates.length && criteriaStates.length > 0
 
+  // Turns pass/needs-attention/fail answers into a single 0-5 score: pass = full
+  // credit, needs attention = half credit, fail = none. "Passed" compares that
+  // score against the audit type's own pass threshold.
   function computeScore(): { score: number; passed: boolean } {
     const weights = { pass: 1, needs_attention: 0.5, fail: 0 }
     const total = criteriaStates.reduce((sum, c) => sum + (c.result ? weights[c.result] : 0), 0)
@@ -307,6 +339,10 @@ export function NewAuditClient({
     return { score: Math.round(score * 10) / 10, passed: score / 5 >= (selectedType?.pass_threshold ?? 0.7) }
   }
 
+  // Final submit: makes sure the audit record exists (creating it if the earlier
+  // attempt never succeeded), computes the score, saves every criterion's result,
+  // and only then clears the local draft — so if anything above fails, the local
+  // backup is still there to try again.
   async function handleSubmit() {
     if (!allAnswered || submitting) return
     setSubmitting(true)

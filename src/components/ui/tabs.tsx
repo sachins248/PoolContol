@@ -1,5 +1,6 @@
 "use client"
 
+// Generic shadcn UI primitive — tabbed section switcher. Not custom app logic — safe to skip when reading through app features.
 import { Tabs as TabsPrimitive } from "@base-ui/react/tabs"
 import { cva, type VariantProps } from "class-variance-authority"
 

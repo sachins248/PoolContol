@@ -1,8 +1,13 @@
+// A lifeguard's own profile page: their audit history, open remediations, and
+// certifications — this is what a lifeguard sees when they log in (their
+// default landing page, per roleHomePage in lib/auth.ts).
 import { requireUser } from '@/lib/auth'
 import { createClient } from '@/lib/supabase/server'
 import { MyProfileClient } from './my-profile-client'
 import type { Audit, RemediationTask, Certification } from '@/types'
 
+// LPR = "Lifeguard Performance Rating", a single 1.0-5.0 number summarizing
+// someone's audit pass rate, shown as a badge on their profile.
 function computeLPR(audits: Audit[]): number {
   const completed = audits.filter((a) => a.passed !== null)
   if (completed.length === 0) return 0

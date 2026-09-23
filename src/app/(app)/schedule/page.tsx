@@ -1,3 +1,5 @@
+// Supervisors/managers/directors land here by default — the "who's due for
+// what audit today" grid, built from getDailySchedule (lib/schedule.ts).
 import { requireUser } from '@/lib/auth'
 import { createClient } from '@/lib/supabase/server'
 import { getDailySchedule, AUDIT_TYPES, AUDIT_DISPLAY } from '@/lib/schedule'

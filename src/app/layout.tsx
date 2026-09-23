@@ -1,3 +1,5 @@
+// The outermost layout every single page in the app renders inside —
+// fonts, page metadata/SEO, and the toast notification container all live here.
 import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
 import './globals.css'

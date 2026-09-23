@@ -1,3 +1,8 @@
+// Generates a whole team training lesson plan. Looks at the last 90 days of
+// real audit results to find the team's weakest audit types and most-failed
+// criteria, then asks Claude to design a 60-90 minute session targeted at
+// those actual weaknesses (not a generic canned lesson). This is expensive
+// and infrequent, so it's rate-limited much more tightly than Coach PC.
 import Anthropic from '@anthropic-ai/sdk'
 import { NextResponse } from 'next/server'
 import { createClient, createServiceClient } from '@/lib/supabase/server'
@@ -169,7 +174,8 @@ Requirements:
 
   let parsed
   try {
-    // Extract JSON — handle markdown fences, leading text, trailing text
+    // Claude was asked for pure JSON but sometimes wraps it in ```json fences
+    // or adds stray text around it — dig the actual JSON object out either way.
     const fenceMatch = rawText.match(/```(?:json)?\s*([\s\S]*?)```/)
     const jsonStr = fenceMatch ? fenceMatch[1] : rawText
     // Find the outermost { } block in case there's surrounding text

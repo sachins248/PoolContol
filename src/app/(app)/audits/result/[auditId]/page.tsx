@@ -1,3 +1,5 @@
+// The "here's how it went" screen right after an audit is submitted: score,
+// pass/fail per criterion, and (if it failed) the remediation assignment flow.
 import { notFound } from 'next/navigation'
 import { requireUser } from '@/lib/auth'
 import { createClient } from '@/lib/supabase/server'

@@ -1,3 +1,6 @@
+// Next.js calls register() once when the server starts, which is how Sentry
+// (error tracking) gets wired up on the server side — loads a different config
+// depending on whether the code is running in a normal Node.js process or an edge runtime.
 import * as Sentry from "@sentry/nextjs";
 
 export async function register() {

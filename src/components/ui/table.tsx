@@ -1,5 +1,6 @@
 "use client"
 
+// Generic shadcn UI primitive — styled HTML table pieces. Not custom app logic — safe to skip when reading through app features.
 import * as React from "react"
 
 import { cn } from "@/lib/utils"

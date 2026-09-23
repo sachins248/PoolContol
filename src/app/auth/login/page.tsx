@@ -1,5 +1,7 @@
 'use client'
 
+// The login page — handles password login, "email me an OTP code" login, and
+// "forgot password" all in one screen, switching between modes.
 import '../auth.css'
 import { Suspense } from 'react'
 import { useState } from 'react'

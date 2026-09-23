@@ -1,3 +1,6 @@
+// Lists every filed incident (saves, first aid, medical emergencies, guest
+// injuries) for the facility — the record of what actually happened, as
+// opposed to audits, which record what was tested/checked.
 import { requireUser, isManager } from '@/lib/auth'
 import { createClient } from '@/lib/supabase/server'
 import Link from 'next/link'

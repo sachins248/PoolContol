@@ -1,3 +1,5 @@
+// Facility-wide configuration, manager-only: staff management (add/remove/bulk
+// import), join codes, Slack/Teams webhook URLs, and shift types.
 import { requireUser, isManager } from '@/lib/auth'
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'

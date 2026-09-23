@@ -1,5 +1,8 @@
 'use client'
 
+// The left navigation sidebar shown on every logged-in page. Which links
+// appear depends on the person's role (a lifeguard sees a different menu
+// than a manager) — see the role-filtering logic further down this file.
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import {

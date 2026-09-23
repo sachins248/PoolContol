@@ -1,3 +1,6 @@
+// A single staff member's detail page: their full audit history, per-type
+// score averages, effective audit cadence (including any adaptive
+// tightening), open remediations, and (managers only) advisements/restrictions.
 import { requireUser, isManager } from '@/lib/auth'
 import { createClient } from '@/lib/supabase/server'
 import { notFound, redirect } from 'next/navigation'

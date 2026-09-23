@@ -1,5 +1,8 @@
 'use client'
 
+// A small reusable "am I connected to the internet right now?" hook. It just
+// listens to the browser's built-in online/offline events. The audit page uses
+// this to show an OFFLINE badge, block submitting, and auto-retry once back online.
 import { useState, useEffect } from 'react'
 
 export function useOnlineStatus(): boolean {

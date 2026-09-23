@@ -1,3 +1,6 @@
+// Server-side data loader for the shift schedule page — figures out the
+// current 2-week window, loads staff/shift-types/existing assignments, and
+// hands it all to the client component that renders the grid.
 import { requireUser } from '@/lib/auth'
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'

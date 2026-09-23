@@ -1,3 +1,6 @@
+// The corporate-role landing page: high-level counts (staff, open
+// remediations, audits this month) plus the same daily schedule data used
+// elsewhere, for a bird's-eye view across a facility.
 import { requireUser } from '@/lib/auth'
 import { createClient } from '@/lib/supabase/server'
 import { getDailySchedule } from '@/lib/schedule'

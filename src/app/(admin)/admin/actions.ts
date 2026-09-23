@@ -1,5 +1,9 @@
 'use server'
 
+// Super-admin-only actions: create a brand-new facility (and its first
+// director account), and other platform-level management. Every function
+// here starts with assertSuperAdmin() as its own gate — it doesn't rely on
+// the page/layout check alone.
 import { requireUserForAction, isSuperAdmin } from '@/lib/auth'
 import { createServiceClient } from '@/lib/supabase/server'
 import { generateJoinCode } from '@/lib/join-code'

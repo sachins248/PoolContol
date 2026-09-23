@@ -3,6 +3,8 @@
 
 -- ─── Ellis & Associates ───────────────────────────────────────────────────────
 
+-- Plain language: this fills in the actual checklist items ("criteria") for
+-- each of the 7 audit types, for the two certification bodies supported at launch.
 insert into audit_types (name, display_name, cert_body, icon, pass_threshold, director_only, criteria) values
 
 ('scanning', 'Visual Surveillance', 'ellis', 'eye', 0.7, false, '[

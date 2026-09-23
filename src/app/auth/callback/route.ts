@@ -1,3 +1,6 @@
+// Where Supabase sends people back after clicking a magic link / OAuth
+// redirect. Exchanges the one-time code for a real session, then routes them
+// to the welcome screen (first login) or their normal role home page.
 import { createClient, createServiceClient } from '@/lib/supabase/server'
 import { roleHomePage } from '@/lib/auth'
 import { NextResponse } from 'next/server'

@@ -1,3 +1,7 @@
+// The full "liability report" for one lifeguard — every audit, certification,
+// incident, and advisement on record for them, formatted to be printed or
+// downloaded as a PDF for a legal/compliance conversation. This is the
+// document the whole product is ultimately proving out.
 import { requireUser, isManager } from '@/lib/auth'
 import { createClient } from '@/lib/supabase/server'
 import { notFound, redirect } from 'next/navigation'

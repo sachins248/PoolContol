@@ -1,5 +1,7 @@
 'use client'
 
+// The "Download PDF" / "Print" buttons at the top of the liability report —
+// html2pdf.js turns the on-screen report into a downloadable PDF client-side.
 import { useState } from 'react'
 import { Printer, Download } from 'lucide-react'
 

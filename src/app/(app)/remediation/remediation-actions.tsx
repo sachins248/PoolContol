@@ -1,5 +1,7 @@
 'use client'
 
+// The dropdown on each remediation task for moving it through its status
+// pipeline (assigned -> acknowledged -> in deck -> verified, or escalated).
 import { useState, useTransition, useRef } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import { useRouter } from 'next/navigation'

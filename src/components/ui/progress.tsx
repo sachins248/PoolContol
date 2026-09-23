@@ -1,5 +1,6 @@
 "use client"
 
+// Generic shadcn UI primitive — horizontal progress bar. Not custom app logic — safe to skip when reading through app features.
 import { Progress as ProgressPrimitive } from "@base-ui/react/progress"
 
 import { cn } from "@/lib/utils"

@@ -1,5 +1,14 @@
 -- PoolControl.ai — Initial Schema
 -- Run this in your Supabase SQL editor or via supabase db push
+--
+-- This is the very first migration: it creates every core table (facilities,
+-- people, audits, remediation, training, the audit log) and turns on Row Level
+-- Security (RLS) — Postgres's built-in per-row access control, which is how
+-- one facility's staff can never see another facility's data even though
+-- everyone shares the same tables. The RLS policies written here only know
+-- about the roles that existed at launch (supervisor/director/corporate).
+-- When 'manager' and 'super_admin' were added later, these hardcoded policies
+-- were NOT updated — that gap is what migration 012_rls_role_parity.sql fixes.
 
 -- ─── Extensions ───────────────────────────────────────────────────────────────
 create extension if not exists "uuid-ossp";
@@ -94,6 +103,10 @@ create table audits (
   created_at timestamptz default now()
 );
 
+-- Once an audit is submitted it can never be edited or deleted — only new
+-- records (like a remediation) can be added on top. This matters because an
+-- audit is a legal/liability record: being able to quietly edit history after
+-- the fact would undermine the whole point of keeping it.
 -- Prevent updates to submitted audits (legal defensibility)
 create or replace function prevent_audit_modification()
 returns trigger language plpgsql as $$
@@ -167,6 +180,13 @@ create rule audit_log_no_update as on update to audit_log do instead nothing;
 create rule audit_log_no_delete as on delete to audit_log do instead nothing;
 
 -- ─── Row Level Security ───────────────────────────────────────────────────────
+-- From here down: for every table, "enable row level security" switches OFF
+-- default access — nobody can read/write a row unless a "policy" below
+-- explicitly allows it. Each policy is basically an if-condition Postgres
+-- checks per row (e.g. "only if this row's facility_id matches your own").
+-- IMPORTANT gotcha learned the hard way (see migration 012): a table with RLS
+-- enabled but NO policy for a given role means that role gets zero rows back,
+-- silently, with no error — it looks like "no data" instead of "access denied".
 
 -- Enable RLS on all tables
 alter table facilities enable row level security;

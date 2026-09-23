@@ -1,3 +1,6 @@
+// Shared page frame (nav + doc styling) for the three legal pages: Terms,
+// Privacy, and AI & Data Practices. The pages themselves are just static
+// legal text — nothing dynamic happens on them.
 import './legal.css'
 import Link from 'next/link'
 import type { Metadata } from 'next'

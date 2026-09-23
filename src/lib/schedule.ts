@@ -1,3 +1,7 @@
+// Builds the dashboard's "who's due for what audit" table. This is where the
+// adaptive audit-frequency logic actually lives (see getEffectiveCadence
+// below): each lifeguard's row is computed fresh from their real audit
+// history every time this runs, not stored anywhere.
 import { createServiceClient } from '@/lib/supabase/server'
 import type { ScheduleRow, ScheduleCell, DailySchedule, CellStatus, Priority, AuditTypeName } from '@/types'
 import type { SupabaseClient } from '@supabase/supabase-js'
@@ -13,6 +17,9 @@ const AUDIT_DISPLAY: Record<AuditTypeName, string> = {
   cleaning: 'CLEANING',
 }
 
+// Decides the traffic-light status of one cell: never audited or past the
+// cadence window = overdue; audited today = done; within 1 day of the
+// deadline = due today; otherwise on track.
 function getCellStatus(daysAgo: number | null, cadenceDays: number, completedToday: boolean): CellStatus {
   if (completedToday) return 'done'
   if (daysAgo === null) return 'overdue'
@@ -43,6 +50,8 @@ export function getEffectiveCadence(
   return { days, base, source, adaptive: latestFailed }
 }
 
+// Rolls a lifeguard's overdue-audit count and recent-fail count into one
+// overall priority badge (HIGH / MED / ON TRACK) for the dashboard.
 function getPriority(overdueCount: number, recentFails: number): Priority {
   if (overdueCount >= 2 || recentFails >= 2) return 'HIGH'
   if (overdueCount === 1 || recentFails === 1) return 'MED'

@@ -1,3 +1,6 @@
+// Builds and sends the Slack/Teams messages a facility gets when an audit
+// fails or a new schedule is published — only fires if that facility has
+// configured a webhook URL in Settings.
 interface AuditFailurePayload {
   lifeguardName: string
   auditTypeName: string

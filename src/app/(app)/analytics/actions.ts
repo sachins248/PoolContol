@@ -1,5 +1,8 @@
 'use server'
 
+// Server actions for the Analytics page's "liability model" — the $ figures a
+// facility can optionally enter themselves (avg. claim cost, % reduction from
+// corrections). See saveLiabilityModel below for why there's no built-in default.
 import { revalidatePath } from 'next/cache'
 import { requireUserForAction, isManager } from '@/lib/auth'
 import { createServiceClient } from '@/lib/supabase/server'

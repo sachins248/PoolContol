@@ -1,3 +1,5 @@
+// The super-admin's detail view for one specific facility: its billing info,
+// join codes, and full staff list.
 import { requireUser, isSuperAdmin } from '@/lib/auth'
 import { redirect } from 'next/navigation'
 import { createServiceClient } from '@/lib/supabase/server'
